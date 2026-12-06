@@ -114,7 +114,8 @@ def test_upload_urls_cannot_replace_the_object_once_uploaded(object_store):
     for url in urls:
         requests.put(url, data=b"what replaced it later\n"[: len(contents)])
 
-    assert object_store.get_data_head(obj, 1024) == contents
+    # Nothing is cached yet, so this reads what the store holds.
+    assert _stored_bytes(object_store, obj) == contents
 
 
 @skip_unless_docker()
