@@ -306,11 +306,9 @@ class SentryClientMixin:
 
                 integrations.append(PydanticAIIntegration())
                 try:
-                    # Older sentry-sdk releases do not support the installed MCP SDK. Importing the integration
-                    # also reads every installed package's metadata, which raises if one has none
-                    # (importlib_metadata >= 9). Galaxy runs without the integration either way.
+                    # Older sentry-sdk releases do not support the installed MCP SDK.
                     from sentry_sdk.integrations.mcp import MCPIntegration
-                except Exception as e:
+                except DidNotEnable as e:
                     log.warning("Sentry MCP integration not enabled: %s", e)
                 else:
                     integrations.append(MCPIntegration())
