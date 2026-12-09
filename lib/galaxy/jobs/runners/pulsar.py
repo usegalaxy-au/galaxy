@@ -65,6 +65,7 @@ from galaxy.job_execution.compute_environment import (
     dataset_path_to_extra_path,
 )
 from galaxy.job_execution.datasets import DatasetPath
+from galaxy.job_metrics.instrumenters import INSTRUMENT_FILE_PREFIX
 from galaxy.job_metrics.instrumenters.pulsar import PulsarPlugin
 from galaxy.jobs.command_factory import build_command
 from galaxy.jobs.handler import JobHandlerQueue
@@ -140,6 +141,9 @@ MISSING_EXIT_CODE_REMOTE_ERROR = (
     "Remote job server did not report an exit code for this job, "
     "the job script probably failed before or while running the tool."
 )
+
+# The files a job script writes its metrics to, in the job's metadata directory.
+JOB_METRICS_FILE_PATTERN = f"{re.escape(INSTRUMENT_FILE_PREFIX)}_.*"
 
 # Begins each error a user sees for a destination that cannot run their job as configured.
 MISCONFIGURED_ERROR = "Galaxy is misconfigured, please contact administrator."
@@ -1462,8 +1466,9 @@ class PulsarJobRunner(AsynchronousJobRunner[AsynchronousJobState]):
 
         if metadata_strategy == "extended" and PulsarJobRunner.__remote_metadata(client):
             # if Pulsar is doing remote metadata and the remote metadata is extended,
-            # we only need to recover the final model store.
-            dynamic_outputs = EXTENDED_METADATA_DYNAMIC_COLLECTION_PATTERN
+            # we only need to recover the final model store, and the job's metrics, which
+            # the model store doesn't carry.
+            dynamic_outputs = [*EXTENDED_METADATA_DYNAMIC_COLLECTION_PATTERN, JOB_METRICS_FILE_PATTERN]
             output_files = []
             work_dir_outputs = []
         else:
