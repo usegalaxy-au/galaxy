@@ -1483,16 +1483,16 @@ wheels = [
 
 [[package]]
 name = "cloudbridge"
-version = "4.5.0"
+version = "4.6.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "cryptography" },
     { name = "pyeventsystem" },
     { name = "tenacity" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/c0/4f/adcb0d0b06c3ebe33c2fb5bc142edb195d578d0f76c126bf52cebfefde97/cloudbridge-4.5.0.tar.gz", hash = "sha256:c2579c2169590c3ae4ad3328fd236272745294800f5bfe08b96fbf7f04bad146", size = 243197, upload-time = "2026-11-11T17:30:38.318Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/88/f5/521b7b8b3a8dd42260b7c87038110ad8c9bdc386cee772a2b19b4976e96b/cloudbridge-4.6.0.tar.gz", hash = "sha256:c23847439bcec92aa545b175c28f37d8d78f9ac0e89f018edc6d6a2267fd710f", size = 244073, upload-time = "2026-12-09T19:04:47.127Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/92/23/173d6a820ccba0535e5844178f4f7a025a5ebbcf9936e9587cd59037b837/cloudbridge-4.5.0-py3-none-any.whl", hash = "sha256:292c0a3dc6ea29d0e68f34862abad818a76dc33ad597193bdc981c982927d16d", size = 213137, upload-time = "2026-11-11T17:30:36.491Z" },
+    { url = "https://files.pythonhosted.org/packages/db/5a/c8a3b73c66bb541450d21462b5ffd95e3159cb10213f864ddbf4da3a8dc5/cloudbridge-4.6.0-py3-none-any.whl", hash = "sha256:4751a1385089bf2c4d7a4d4dbdd1d6af1bbe1ab76f66e5ef173dae09a5be8e60", size = 213856, upload-time = "2026-12-09T19:04:45.623Z" },
 ]
 
 [[package]]
@@ -3070,7 +3070,7 @@ requires-dist = [
     { name = "boto3", marker = "extra == 'all'" },
     { name = "boto3", marker = "extra == 's3'" },
     { name = "boto3", marker = "extra == 'test'" },
-    { name = "cloudbridge", marker = "extra == 'test'", specifier = ">=4.5.0" },
+    { name = "cloudbridge", marker = "extra == 'test'", specifier = ">=4.6.0" },
     { name = "galaxy-util", extras = ["config-template"], editable = "packages/util" },
     { name = "pydantic", specifier = ">=2.7.4" },
     { name = "pytest", marker = "extra == 'test'" },
@@ -4134,7 +4134,7 @@ dev = [
     { name = "axe-selenium-python" },
     { name = "black" },
     { name = "boto3" },
-    { name = "cloudbridge", specifier = ">=4.5.0" },
+    { name = "cloudbridge", specifier = ">=4.6.0" },
     { name = "codespell" },
     { name = "cwltest", specifier = ">=2.5.20240906231108" },
     { name = "darker" },
@@ -4183,7 +4183,7 @@ test = [
     { name = "ase", specifier = ">=3.18.1" },
     { name = "axe-selenium-python" },
     { name = "boto3" },
-    { name = "cloudbridge", specifier = ">=4.5.0" },
+    { name = "cloudbridge", specifier = ">=4.6.0" },
     { name = "cwltest", specifier = ">=2.5.20240906231108" },
     { name = "fluent-logger" },
     { name = "gcsfs" },
